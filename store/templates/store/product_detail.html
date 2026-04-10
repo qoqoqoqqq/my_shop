@@ -1,0 +1,328 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - TechStore{% endblock %}
+
+{% block content %}
+<!-- Хлебные крошки -->
+<div class="breadcrumbs">
+    <div class="container">
+        <a href="{% url 'home' %}">Главная</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="{% url 'catalog' %}">Каталог</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="{% url 'catalog_by_category' product.category.slug %}">{{ product.category.name }}</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>{{ product.name|truncatechars:50 }}</span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="product-detail">
+        <!-- Основная информация о товаре -->
+        <div class="product-detail-grid">
+            <!-- Изображение товара -->
+            <div class="product-gallery">
+                <div class="product-main-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" id="mainImage">
+                    {% else %}
+                    <div class="product-image-placeholder">
+                        <i class="fas fa-image"></i>
+                        <p>Нет изображения</p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Миниатюры (если будут добавлены дополнительные фото) -->
+                <div class="product-thumbnails">
+                    <div class="thumbnail active">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <div class="thumbnail-placeholder">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Информация о товаре -->
+            <div class="product-info">
+                <div class="product-category-badge">
+                    <i class="fas fa-tag"></i> {{ product.category.name }}
+                </div>
+                
+                <h1 class="product-detail-title">{{ product.name }}</h1>
+                
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="rating-count">(12 отзывов)</span>
+                </div>
+
+                <div class="product-availability">
+                    {% if product.stock > 0 %}
+                    <span class="in-stock"><i class="fas fa-check-circle"></i> В наличии</span>
+                    {% else %}
+                    <span class="out-of-stock"><i class="fas fa-times-circle"></i> Нет в наличии</span>
+                    {% endif %}
+                </div>
+
+                <div class="product-price-block">
+                    <div class="product-current-price">{{ product.price }} ₽</div>
+                    {% if product.old_price %}
+                    <div class="product-old-price">{{ product.old_price }} ₽</div>
+                    <div class="product-discount">-{{ product.discount }}%</div>
+                    {% endif %}
+                </div>
+
+                <div class="product-description">
+                    <h3>Описание товара</h3>
+                    <p>{{ product.description|linebreaks }}</p>
+                </div>
+
+                <!-- Характеристики товара (опционально) -->
+                {% if product.specifications %}
+                <div class="product-specifications">
+                    <h3>Характеристики</h3>
+                    <table class="specs-table">
+                        {% for key, value in product.specifications.items %}
+                        <tr>
+                            <td>{{ key }}</td>
+                            <td>{{ value }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+                {% endif %}
+
+                <!-- Кнопки действий -->
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="number" value="1" min="1" max="99" class="quantity-input">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    
+                    <button class="btn-add-to-cart-large">
+                        <i class="fas fa-shopping-cart"></i> Добавить в корзину
+                    </button>
+                    
+                    <button class="btn-favorite" title="В избранное">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+
+                <!-- Дополнительная информация -->
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Бесплатная доставка от 5000 ₽</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Гарантия 2 года</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-undo-alt"></i>
+                        <span>Возврат 14 дней</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладки с дополнительной информацией -->
+        <div class="product-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="description">Описание</button>
+                <button class="tab-btn" data-tab="specifications">Характеристики</button>
+                <button class="tab-btn" data-tab="reviews">Отзывы (12)</button>
+                <button class="tab-btn" data-tab="delivery">Доставка и оплата</button>
+            </div>
+            
+            <div class="tabs-content">
+                <div class="tab-pane active" id="description">
+                    <div class="full-description">
+                        {{ product.description|linebreaks }}
+                        
+                        <h4>Преимущества:</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Высокое качество материалов</li>
+                            <li><i class="fas fa-check"></i> Современный дизайн</li>
+                            <li><i class="fas fa-check"></i> Надежность и долговечность</li>
+                            <li><i class="fas fa-check"></i> Официальная гарантия</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tab-pane" id="specifications">
+                    <table class="specs-full-table">
+                        <tr>
+                            <td>Бренд</td>
+                            <td>TechStore</td>
+                        </tr>
+                        <tr>
+                            <td>Страна производства</td>
+                            <td>Китай</td>
+                        </tr>
+                        <tr>
+                            <td>Гарантия</td>
+                            <td>24 месяца</td>
+                        </tr>
+                        <tr>
+                            <td>Комплектация</td>
+                            <td>Товар, упаковка, документация</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="tab-pane" id="reviews">
+                    <div class="reviews-summary">
+                        <div class="average-rating">
+                            <div class="average-number">4.5</div>
+                            <div class="average-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="total-reviews">12 отзывов</div>
+                        </div>
+                        
+                        <div class="rating-bars">
+                            <div class="rating-bar">
+                                <span>5 звезд</span>
+                                <div class="bar"><div class="fill" style="width: 80%"></div></div>
+                                <span>8</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>4 звезды</span>
+                                <div class="bar"><div class="fill" style="width: 15%"></div></div>
+                                <span>2</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>3 звезды</span>
+                                <div class="bar"><div class="fill" style="width: 5%"></div></div>
+                                <span>1</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>2 звезды</span>
+                                <div class="bar"><div class="fill" style="width: 0%"></div></div>
+                                <span>0</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>1 звезда</span>
+                                <div class="bar"><div class="fill" style="width: 10%"></div></div>
+                                <span>1</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-add-review">Оставить отзыв</button>
+                    </div>
+                    
+                    <div class="reviews-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">А</div>
+                                <div class="reviewer-info">
+                                    <h4>Алексей Петров</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="review-date">15.03.2024</div>
+                            </div>
+                            <p class="review-text">
+                                Отличный товар! Пользуюсь уже неделю, все работает отлично. 
+                                Доставка быстрая, упаковка целая. Спасибо магазину!
+                            </p>
+                        </div>
+                        
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">Е</div>
+                                <div class="reviewer-info">
+                                    <h4>Елена Смирнова</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="review-date">10.03.2024</div>
+                            </div>
+                            <p class="review-text">
+                                Хорошее качество, соответствует описанию. Немного долгая доставка, 
+                                но в целом довольна покупкой.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane" id="delivery">
+                    <div class="delivery-info">
+                        <h4>Способы доставки:</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Курьером по городу - от 300 ₽</li>
+                            <li><i class="fas fa-check"></i> Самовывоз из магазина - бесплатно</li>
+                            <li><i class="fas fa-check"></i> Почтой России - от 400 ₽</li>
+                            <li><i class="fas fa-check"></i> Транспортной компанией - от 500 ₽</li>
+                        </ul>
+                        
+                        <h4>Способы оплаты:</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Наличные при получении</li>
+                            <li><i class="fas fa-check"></i> Банковской картой онлайн</li>
+                            <li><i class="fas fa-check"></i> Безналичный расчет для юр. лиц</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Похожие товары -->
+        {% if related_products %}
+        <section class="related-products">
+            <h2 class="section-title">Похожие товары</h2>
+            <div class="product-grid">
+                {% for related in related_products %}
+                <a href="{% url 'product_detail' related.id %}" class="product-card">
+                    {% if related.image %}
+                    <img src="{{ related.image.url }}" alt="{{ related.name }}" class="product-image">
+                    {% else %}
+                    <div class="product-image no-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="product-category">
+                        <i class="fas fa-tag"></i> {{ related.category.name }}
+                    </div>
+                    <h3 class="product-name">{{ related.name|truncatechars:40 }}</h3>
+                    <p class="product-description">{{ related.description|truncatechars:60 }}</p>
+                    
+                    <div class="product-price-block">
+                        <span class="product-price">{{ related.price }} ₽</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

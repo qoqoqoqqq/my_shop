@@ -1,0 +1,35 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{{ news.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="news-detail">
+        <div class="news-detail-header">
+            <h1 class="news-detail-title">{{ news.title }}</h1>
+            <div class="news-detail-meta">
+                <span class="news-detail-date">
+                    <i class="far fa-calendar-alt"></i> {{ news.created_at|date:"d.m.Y" }}
+                </span>
+            </div>
+        </div>
+
+        {% if news.image %}
+        <div class="news-detail-image">
+            <img src="{{ news.image.url }}" alt="{{ news.title }}">
+        </div>
+        {% endif %}
+
+        <div class="news-detail-content">
+            {{ news.content|linebreaks }}
+        </div>
+
+        <div class="news-detail-footer">
+            <a href="{% url 'news_list' %}" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Вернуться к новостям
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

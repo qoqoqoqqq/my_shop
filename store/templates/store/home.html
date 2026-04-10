@@ -1,0 +1,42 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}TechStore - Главная{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Добро пожаловать в TechStore</h1>
+        <p>Современная электроника для тех, кто ценит качество</p>
+        <div class="hero-buttons">
+            <a href="{% url 'catalog' %}" class="btn btn-primary">Каталог</a>
+            <a href="{% url 'about' %}" class="btn btn-secondary">О нас</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="features-grid" style="padding: 2rem 0;">
+        <div class="feature-card">
+            <i class="fas fa-truck feature-icon"></i>
+            <h3>Бесплатная доставка</h3>
+            <p>При заказе от 5000 рублей</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-shield-alt feature-icon"></i>
+            <h3>Гарантия 2 года</h3>
+            <p>На всю технику</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-credit-card feature-icon"></i>
+            <h3>Удобная оплата</h3>
+            <p>Картой или наличными</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-headset feature-icon"></i>
+            <h3>Поддержка 24/7</h3>
+            <p>Всегда на связи</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

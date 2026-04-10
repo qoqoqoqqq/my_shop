@@ -1,0 +1,44 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Новости{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Новости</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="news-grid">
+        {% for item in news %}
+        <article class="news-card">
+            {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.title }}" class="news-image">
+            {% else %}
+            <div class="news-image">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            {% endif %}
+            <div class="news-content">
+                <span class="news-date">
+                    <i class="far fa-calendar-alt"></i> {{ item.created_at|date:"d.m.Y" }}
+                </span>
+                <h3 class="news-title">{{ item.title }}</h3>
+                <p class="news-excerpt">{{ item.get_short_content }}</p>
+                <a href="{% url 'news_detail' item.id %}" class="news-read-more">
+                    Читать далее <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </article>
+        {% empty %}
+        <div class="no-products" style="grid-column: 1/-1;">
+            <i class="far fa-frown"></i>
+            <h3>Новостей пока нет</h3>
+            <p>Следите за обновлениями!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

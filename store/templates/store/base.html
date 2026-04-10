@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechStore{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+    <!-- Минималистичная навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="{% url 'home' %}" class="logo">TechStore</a>
+            
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Главная</a>
+                <a href="{% url 'catalog' %}">Каталог</a>
+                <a href="{% url 'news_list' %}">Новости</a>
+                <a href="{% url 'about' %}">О нас</a>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="#" class="nav-icon">
+                    <i class="far fa-user"></i>
+                </a>
+                <a href="#" class="nav-icon cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Компактное меню категорий (только на страницах каталога) -->
+    {% if request.resolver_match.url_name == 'catalog' or request.resolver_match.url_name == 'catalog_by_category' or request.resolver_match.url_name == 'product_detail' %}
+    <div class="categories-bar">
+        <div class="container">
+            <ul class="categories-list">
+                <li><a href="{% url 'catalog' %}" {% if not current_category %}class="active"{% endif %}>Все</a></li>
+                {% for category in categories %}
+                <li><a href="{% url 'catalog_by_category' category.slug %}" {% if current_category.id == category.id %}class="active"{% endif %}>{{ category.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Минималистичный футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>TechStore</h4>
+                    <p>Современная электроника для всех</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Главная</a></li>
+                        <li><a href="{% url 'catalog' %}">Каталог</a></li>
+                        <li><a href="{% url 'news_list' %}">Новости</a></li>
+                        <li><a href="{% url 'about' %}">О нас</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 8 (800) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@techstore.ru</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
